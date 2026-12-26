@@ -1,0 +1,94 @@
+name: self-osint
+
+# Runs GhostRecon on the owner's own handles every week and commits the result
+# to main as osint/self-check.json. Public profile pages only — the same checks
+# the CLI runs by hand.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: self-osint
+  cancel-in-progress: false
+
+jobs:
+  osint:
+    name: GhostRecon on @tariqsumatri82 and @virtualtradrs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      # No install step on purpose: GhostRecon has no dependencies.
+      - name: Check the handles
+        run: |
+          set -euo pipefail
+          mkdir -p osint
+          for handle in tariqsumatri82 virtualtradrs; do
+            python3 ghostrecon.py -u "$handle" -o json > "$RUNNER_TEMP/$handle.json"
+          done
+
+      - name: Write osint/self-check.json
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p osint
+          python3 - <<'PY'
+          import datetime, json, os, subprocess
+
+          handles = ["tariqsumatri82", "virtualtradrs"]
+          version = subprocess.run(
+              ["python3", "ghostrecon.py", "--version"],
+              check=True, capture_output=True, text=True,
+          ).stdout.strip().split()[-1]
+
+          out = {
+              "tool": "ghostrecon",
+              "tool_version": version,
+              "generated_at": datetime.datetime.now(
+                  datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "run_url": os.environ["RUN_URL"],
+              "handles": [],
+          }
+          for handle in handles:
+              with open(os.path.join(os.environ["RUNNER_TEMP"], handle + ".json")) as fh:
+                  data = json.load(fh)
+              found = [
+                  {"platform": r["platform"], "url": r["url"]}
+                  for r in data["results"]
+                  if r["status"] == "found"
+              ]
+              found.sort(key=lambda r: r["platform"].lower())
+              out["handles"].append({
+                  "username": handle,
+                  "checked": data["checked"],
+                  "found": data["found"],
+                  "not_found": data["not_found"],
+                  "unknown": data["unknown"],
+                  "profiles": found,
+              })
+          with open("osint/self-check.json", "w") as fh:
+              json.dump(out, fh, indent=2)
+              fh.write("\n")
+          PY
+
+      - name: Commit the result as Tariq
+        run: |
+          set -euo pipefail
+          git config user.name "Tariq Sumatri"
+          git config user.email "41301375+tariqsumatri82@users.noreply.github.com"
+          git add osint/self-check.json
+          if git diff --cached --quiet; then
+            echo "osint/self-check.json is unchanged"
+            exit 0
+          fi
+          git commit -m "osint: weekly self-check for @tariqsumatri82 and @virtualtradrs"
+          git push origin HEAD:main
