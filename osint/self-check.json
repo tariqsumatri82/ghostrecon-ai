@@ -1,0 +1,66 @@
+{
+  "tool": "ghostrecon",
+  "tool_version": "1.0.0",
+  "generated_at": "2026-12-26T07:11:55Z",
+  "run_url": "https://github.com/tariqsumatri82/ghostrecon-ai/actions/runs/51913710976",
+  "handles": [
+    {
+      "username": "tariqsumatri82",
+      "checked": 122,
+      "found": 6,
+      "not_found": 101,
+      "unknown": 15,
+      "profiles": [
+        {
+          "platform": "Docker Hub",
+          "url": "https://hub.docker.com/u/tariqsumatri82"
+        },
+        {
+          "platform": "Freelancer",
+          "url": "https://www.freelancer.com/u/tariqsumatri82"
+        },
+        {
+          "platform": "GitHub",
+          "url": "https://github.com/tariqsumatri82"
+        },
+        {
+          "platform": "Memrise",
+          "url": "https://www.memrise.com/user/tariqsumatri82/"
+        },
+        {
+          "platform": "Replit",
+          "url": "https://replit.com/@tariqsumatri82"
+        },
+        {
+          "platform": "StackBlitz",
+          "url": "https://stackblitz.com/@tariqsumatri82"
+        }
+      ]
+    },
+    {
+      "username": "virtualtradrs",
+      "checked": 122,
+      "found": 4,
+      "not_found": 103,
+      "unknown": 15,
+      "profiles": [
+        {
+          "platform": "GitHub",
+          "url": "https://github.com/virtualtradrs"
+        },
+        {
+          "platform": "Memrise",
+          "url": "https://www.memrise.com/user/virtualtradrs/"
+        },
+        {
+          "platform": "Replit",
+          "url": "https://replit.com/@virtualtradrs"
+        },
+        {
+          "platform": "StackBlitz",
+          "url": "https://stackblitz.com/@virtualtradrs"
+        }
+      ]
+    }
+  ]
+}
