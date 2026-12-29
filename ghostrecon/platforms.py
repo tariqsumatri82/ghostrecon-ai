@@ -36,6 +36,11 @@ PLATFORMS = [
         'url': 'https://bitbucket.org/{username}/',
     },
     {
+        'name': 'SourceHut',
+        'category': 'developer',
+        'url': 'https://sr.ht/~{username}/',
+    },
+    {
         'name': 'Launchpad',
         'category': 'developer',
         'url': 'https://launchpad.net/~{username}',
@@ -59,6 +64,11 @@ PLATFORMS = [
         'name': 'Replit',
         'category': 'developer',
         'url': 'https://replit.com/@{username}',
+    },
+    {
+        'name': 'Exercism',
+        'category': 'developer',
+        'url': 'https://exercism.org/profiles/{username}',
     },
     {
         'name': 'Netlify',
@@ -123,6 +133,11 @@ PLATFORMS = [
         'url': 'https://hackerone.com/{username}',
     },
     {
+        'name': 'Credly',
+        'category': 'security',
+        'url': 'https://www.credly.com/users/{username}',
+    },
+    {
         'name': 'Mastodon.social',
         'category': 'social',
         'url': 'https://mastodon.social/@{username}',
@@ -132,6 +147,11 @@ PLATFORMS = [
         'category': 'social',
         'url': 'https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={username}.bsky.social',
         'missing_codes': [400, 404],
+    },
+    {
+        'name': 'Tumblr',
+        'category': 'social',
+        'url': 'https://{username}.tumblr.com',
     },
     {
         'name': 'VK',
@@ -147,6 +167,11 @@ PLATFORMS = [
         'name': 'Linktree',
         'category': 'social',
         'url': 'https://linktr.ee/{username}',
+    },
+    {
+        'name': 'About.me',
+        'category': 'social',
+        'url': 'https://about.me/{username}',
     },
     {
         'name': 'Gravatar',
@@ -189,11 +214,6 @@ PLATFORMS = [
         'url': 'https://www.flickr.com/people/{username}',
     },
     {
-        'name': 'Behance',
-        'category': 'design',
-        'url': 'https://www.behance.net/{username}',
-    },
-    {
         'name': 'Dribbble',
         'category': 'design',
         'url': 'https://dribbble.com/{username}',
@@ -207,6 +227,11 @@ PLATFORMS = [
         'name': 'Substack',
         'category': 'writing',
         'url': 'https://{username}.substack.com',
+    },
+    {
+        'name': 'WordPress.com',
+        'category': 'writing',
+        'url': 'https://{username}.wordpress.com',
     },
     {
         'name': 'Wattpad',
@@ -236,19 +261,14 @@ PLATFORMS = [
         'url': 'https://www.chess.com/member/{username}',
     },
     {
-        'name': 'MyAnimeList',
-        'category': 'gaming',
-        'url': 'https://myanimelist.net/profile/{username}',
-    },
-    {
         'name': 'Patreon',
         'category': 'commerce',
         'url': 'https://www.patreon.com/{username}',
     },
     {
-        'name': 'Buy Me a Coffee',
+        'name': 'Ko-fi',
         'category': 'commerce',
-        'url': 'https://buymeacoffee.com/{username}',
+        'url': 'https://ko-fi.com/{username}',
     },
     {
         'name': 'Gumroad',
@@ -264,6 +284,11 @@ PLATFORMS = [
         'name': 'Wikipedia',
         'category': 'misc',
         'url': 'https://en.wikipedia.org/wiki/User:{username}',
+    },
+    {
+        'name': 'Foursquare',
+        'category': 'misc',
+        'url': 'https://foursquare.com/{username}',
     },
     {
         'name': 'Are.na',
@@ -311,9 +336,24 @@ PLATFORMS = [
         'url': 'https://atcoder.jp/users/{username}',
     },
     {
+        'name': 'Kattis',
+        'category': 'developer',
+        'url': 'https://open.kattis.com/users/{username}',
+    },
+    {
         'name': 'RubyGems',
         'category': 'developer',
         'url': 'https://rubygems.org/profiles/{username}',
+    },
+    {
+        'name': 'NuGet',
+        'category': 'developer',
+        'url': 'https://www.nuget.org/profiles/{username}',
+    },
+    {
+        'name': 'Packagist',
+        'category': 'developer',
+        'url': 'https://packagist.org/users/{username}/',
     },
     {
         'name': 'DZone',
@@ -351,6 +391,11 @@ PLATFORMS = [
         'url': 'https://devfolio.co/@{username}',
     },
     {
+        'name': 'Peerlist',
+        'category': 'developer',
+        'url': 'https://peerlist.io/{username}',
+    },
+    {
         'name': 'WordPress.org',
         'category': 'developer',
         'url': 'https://profiles.wordpress.org/{username}/',
@@ -366,9 +411,9 @@ PLATFORMS = [
         'url': 'https://coderwall.com/{username}',
     },
     {
-        'name': 'X',
-        'category': 'social',
-        'url': 'https://x.com/{username}',
+        'name': 'YesWeHack',
+        'category': 'security',
+        'url': 'https://yeswehack.com/hunters/{username}',
     },
     {
         'name': 'Snapchat',
@@ -376,9 +421,19 @@ PLATFORMS = [
         'url': 'https://www.snapchat.com/add/{username}',
     },
     {
+        'name': 'Fosstodon',
+        'category': 'social',
+        'url': 'https://fosstodon.org/@{username}',
+    },
+    {
         'name': 'Infosec Exchange',
         'category': 'social',
         'url': 'https://infosec.exchange/@{username}',
+    },
+    {
+        'name': 'Hachyderm',
+        'category': 'social',
+        'url': 'https://hachyderm.io/@{username}',
     },
     {
         'name': 'mstdn.social',
@@ -389,6 +444,11 @@ PLATFORMS = [
         'name': 'Mastodon.online',
         'category': 'social',
         'url': 'https://mastodon.online/@{username}',
+    },
+    {
+        'name': 'mastodon.world',
+        'category': 'social',
+        'url': 'https://mastodon.world/@{username}',
     },
     {
         'name': 'mas.to',
@@ -406,14 +466,14 @@ PLATFORMS = [
         'url': 'https://gab.com/{username}',
     },
     {
-        'name': 'Minds',
-        'category': 'social',
-        'url': 'https://www.minds.com/{username}',
-    },
-    {
         'name': '9GAG',
         'category': 'social',
         'url': 'https://9gag.com/u/{username}',
+    },
+    {
+        'name': 'Odnoklassniki',
+        'category': 'social',
+        'url': 'https://ok.ru/{username}',
     },
     {
         'name': 'Douban',
@@ -431,6 +491,11 @@ PLATFORMS = [
         'url': 'https://pixelfed.social/{username}',
     },
     {
+        'name': 'Kick',
+        'category': 'media',
+        'url': 'https://kick.com/{username}',
+    },
+    {
         'name': 'TMDB',
         'category': 'media',
         'url': 'https://www.themoviedb.org/u/{username}',
@@ -439,6 +504,16 @@ PLATFORMS = [
         'name': 'SmugMug',
         'category': 'media',
         'url': 'https://{username}.smugmug.com',
+    },
+    {
+        'name': 'YouPic',
+        'category': 'media',
+        'url': 'https://youpic.com/photographer/{username}/',
+    },
+    {
+        'name': 'AniList',
+        'category': 'media',
+        'url': 'https://anilist.co/user/{username}',
     },
     {
         'name': 'Tapas',
@@ -464,11 +539,6 @@ PLATFORMS = [
         'name': 'Issuu',
         'category': 'writing',
         'url': 'https://issuu.com/{username}',
-    },
-    {
-        'name': 'LiveJournal',
-        'category': 'writing',
-        'url': 'https://{username}.livejournal.com',
     },
     {
         'name': 'Write.as',
@@ -511,11 +581,6 @@ PLATFORMS = [
         'url': 'https://venmo.com/u/{username}',
     },
     {
-        'name': 'Cash App',
-        'category': 'commerce',
-        'url': 'https://cash.app/${username}',
-    },
-    {
         'name': 'OpenSea',
         'category': 'commerce',
         'url': 'https://opensea.io/{username}',
@@ -524,6 +589,11 @@ PLATFORMS = [
         'name': 'Zora',
         'category': 'commerce',
         'url': 'https://zora.co/{username}',
+    },
+    {
+        'name': 'Society6',
+        'category': 'commerce',
+        'url': 'https://society6.com/{username}',
     },
     {
         'name': 'Threadless',
@@ -596,9 +666,9 @@ PLATFORMS = [
         'url': 'https://untappd.com/user/{username}',
     },
     {
-        'name': 'Memrise',
+        'name': 'Luma',
         'category': 'misc',
-        'url': 'https://www.memrise.com/user/{username}/',
+        'url': 'https://lu.ma/{username}',
     },
     {
         'name': 'Calendly',
@@ -629,5 +699,250 @@ PLATFORMS = [
         'name': 'Zotero',
         'category': 'misc',
         'url': 'https://www.zotero.org/{username}',
+    },
+    {
+        'name': 'start.gg',
+        'category': 'misc',
+        'url': 'https://start.gg/user/{username}',
+    },
+    {
+        'name': 'Gist',
+        'category': 'developer',
+        'url': 'https://gist.github.com/{username}',
+    },
+    {
+        'name': 'Daily.dev',
+        'category': 'developer',
+        'url': 'https://app.daily.dev/{username}',
+    },
+    {
+        'name': 'MediaWiki',
+        'category': 'developer',
+        'url': 'https://www.mediawiki.org/wiki/User:{username}',
+    },
+    {
+        'name': 'Habr',
+        'category': 'developer',
+        'url': 'https://habr.com/en/users/{username}/',
+    },
+    {
+        'name': 'Scratch',
+        'category': 'developer',
+        'url': 'https://scratch.mit.edu/users/{username}/',
+    },
+    {
+        'name': 'Savannah',
+        'category': 'developer',
+        'url': 'https://savannah.gnu.org/users/{username}',
+    },
+    {
+        'name': 'Python Discourse',
+        'category': 'developer',
+        'url': 'https://discuss.python.org/u/{username}',
+    },
+    {
+        'name': 'Rust Forum',
+        'category': 'developer',
+        'url': 'https://users.rust-lang.org/u/{username}',
+    },
+    {
+        'name': 'Julia Discourse',
+        'category': 'developer',
+        'url': 'https://discourse.julialang.org/u/{username}',
+    },
+    {
+        'name': 'Elixir Forum',
+        'category': 'developer',
+        'url': 'https://elixirforum.com/u/{username}',
+    },
+    {
+        'name': 'Arduino Forum',
+        'category': 'developer',
+        'url': 'https://forum.arduino.cc/u/{username}',
+    },
+    {
+        'name': 'RStudio Community',
+        'category': 'developer',
+        'url': 'https://forum.posit.co/u/{username}',
+    },
+    {
+        'name': 'CheckiO',
+        'category': 'developer',
+        'url': 'https://py.checkio.org/user/{username}/',
+    },
+    {
+        'name': 'PentesterLab',
+        'category': 'security',
+        'url': 'https://pentesterlab.com/profile/{username}',
+    },
+    {
+        'name': 'CTFlearn',
+        'category': 'security',
+        'url': 'https://ctflearn.com/user/{username}',
+    },
+    {
+        'name': 'Crackmes.one',
+        'category': 'security',
+        'url': 'https://crackmes.one/user/{username}',
+    },
+    {
+        'name': 'Blurt',
+        'category': 'social',
+        'url': 'https://blurt.blog/@{username}',
+    },
+    {
+        'name': 'Interpals',
+        'category': 'social',
+        'url': 'https://www.interpals.net/{username}',
+    },
+    {
+        'name': 'Vero',
+        'category': 'social',
+        'url': 'https://vero.co/{username}',
+    },
+    {
+        'name': 'Ecency',
+        'category': 'social',
+        'url': 'https://ecency.com/@{username}',
+    },
+    {
+        'name': 'ReverbNation',
+        'category': 'media',
+        'url': 'https://www.reverbnation.com/{username}',
+    },
+    {
+        'name': 'Flipboard',
+        'category': 'media',
+        'url': 'https://flipboard.com/@{username}',
+    },
+    {
+        'name': 'Suno',
+        'category': 'media',
+        'url': 'https://suno.com/@{username}',
+    },
+    {
+        'name': 'Deezer',
+        'category': 'media',
+        'url': 'https://www.deezer.com/en/profile/{username}',
+    },
+    {
+        'name': 'Webtoon',
+        'category': 'media',
+        'url': 'https://www.webtoons.com/en/creator/{username}',
+    },
+    {
+        'name': 'Blender Artists',
+        'category': 'design',
+        'url': 'https://blenderartists.org/u/{username}',
+    },
+    {
+        'name': 'Krita Artists',
+        'category': 'design',
+        'url': 'https://krita-artists.org/u/{username}',
+    },
+    {
+        'name': 'Tilda',
+        'category': 'design',
+        'url': 'https://{username}.tilda.ws',
+    },
+    {
+        'name': 'Paragraph',
+        'category': 'writing',
+        'url': 'https://paragraph.xyz/@{username}',
+    },
+    {
+        'name': 'Buttondown',
+        'category': 'writing',
+        'url': 'https://buttondown.email/{username}',
+    },
+    {
+        'name': 'Vocal',
+        'category': 'writing',
+        'url': 'https://vocal.media/authors/{username}',
+    },
+    {
+        'name': 'Note',
+        'category': 'writing',
+        'url': 'https://note.com/{username}',
+    },
+    {
+        'name': 'Hatena',
+        'category': 'writing',
+        'url': 'https://profile.hatena.ne.jp/{username}/',
+    },
+    {
+        'name': 'Inkitt',
+        'category': 'writing',
+        'url': 'https://www.inkitt.com/{username}',
+    },
+    {
+        'name': 'HowLongToBeat',
+        'category': 'gaming',
+        'url': 'https://howlongtobeat.com/user/{username}',
+    },
+    {
+        'name': 'SuperRare',
+        'category': 'commerce',
+        'url': 'https://superrare.com/{username}',
+    },
+    {
+        'name': 'SubscribeStar',
+        'category': 'commerce',
+        'url': 'https://www.subscribestar.com/{username}',
+    },
+    {
+        'name': 'Contra',
+        'category': 'commerce',
+        'url': 'https://contra.com/{username}',
+    },
+    {
+        'name': 'Open Library',
+        'category': 'misc',
+        'url': 'https://openlibrary.org/people/{username}',
+    },
+    {
+        'name': 'Warmshowers',
+        'category': 'misc',
+        'url': 'https://www.warmshowers.org/users/{username}',
+    },
+    {
+        'name': 'Milkshake',
+        'category': 'misc',
+        'url': 'https://msha.ke/{username}',
+    },
+    {
+        'name': 'Geocaching',
+        'category': 'misc',
+        'url': 'https://www.geocaching.com/p/default.aspx?u={username}',
+    },
+    {
+        'name': 'Campsite.bio',
+        'category': 'misc',
+        'url': 'https://campsite.bio/{username}',
+    },
+    {
+        'name': 'Snipfeed',
+        'category': 'misc',
+        'url': 'https://snipfeed.co/{username}',
+    },
+    {
+        'name': 'Flowpage',
+        'category': 'misc',
+        'url': 'https://www.flowpage.com/{username}',
+    },
+    {
+        'name': 'GeoGebra',
+        'category': 'misc',
+        'url': 'https://www.geogebra.org/u/{username}',
+    },
+    {
+        'name': 'Miraheze',
+        'category': 'misc',
+        'url': 'https://meta.miraheze.org/wiki/User:{username}',
+    },
+    {
+        'name': 'Mix',
+        'category': 'misc',
+        'url': 'https://mix.com/{username}',
     },
 ]

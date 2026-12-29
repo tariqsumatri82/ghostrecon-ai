@@ -4,8 +4,8 @@
 platforms that username exists on. One command, no install step, Python standard
 library only, and no data leaves your machine.
 
-**122 platforms**, each check verified against the live internet — not copied from
-a list somewhere. See [Verification](#verification-how-the-122-were-chosen).
+**185 platforms**, each check verified against the live internet — not copied from
+a list somewhere. See [Verification](#verification-how-the-185-were-chosen).
 
 > **Status:** working, tested and live on GitHub — clone it and run it today, with
 > no install step. A tagged release will follow; nothing here needs one.
@@ -15,7 +15,7 @@ a list somewhere. See [Verification](#verification-how-the-122-were-chosen).
 ## What it does
 
 ```
-username ──► 122 platform checks, run in parallel ──► found / not found / unknown
+username ──► 185 platform checks, run in parallel ──► found / not found / unknown
 ```
 
 For each platform GhostRecon requests the public profile URL for that username
@@ -33,10 +33,11 @@ run entirely on your own machine.
 ## Captured output
 
 Real output, copied verbatim from two runs made on this machine against the
-live internet on 2026-10-15. Your numbers will differ: `MS` depends on your
+live internet on 2026-10-15, when 122 platforms were bundled (a run today ends
+with `185 checked`). Your numbers will differ: `MS` depends on your
 network, and the number of hits depends on which accounts actually exist.
 
-First eight rows of a full run over all 122 platforms:
+First eight rows of a full run over all 122 platforms at the time:
 
 ```
 $ python3 ghostrecon.py -u tariqsumatri | head -8
@@ -147,10 +148,10 @@ explaining the verdict.
 | `1` | Every check was inconclusive — no network, or everything blocked. |
 | `2` | Bad usage: no username given, bad flag, unreadable `--file`. |
 
-## Verification: how the 122 were chosen
+## Verification: how the 185 were chosen
 
 A platform list is only worth anything if the checks actually work, so none of
-the 309 candidates were assumed to work. `tools/verify_platforms.py` tests each
+the 433 candidates were assumed to work. `tools/verify_platforms.py` tests each
 one against the live internet, twice over:
 
 1. **It must discriminate.** Two improbable usernames (`zzq7x9v2klm4p8t`,
@@ -160,15 +161,22 @@ one against the live internet, twice over:
    back `found`. A check that answers `not_found` for everybody is equally
    useless.
 
-Of 309 candidates tested in October 2026, **122 passed both halves** and ship.
-The other 187 were dropped, and the reason for each one is recorded by name in
-`tools/verification_report.txt`: 157 answered "found" or nothing at all to an
-improbable probe (wildcards, soft 404s, login walls and bot filters), and 30
-answered nothing useful for any known-good username, so their positive path is
-unproven. A shorter, proven list beats a long list of guesses — the count above
-is what survived, not what was hoped for. Candidates that failed their first
-pass were retried at lower concurrency, since a transient network error from a
-single address is not a property of the platform.
+Of 433 candidates tested, **185 passed both halves** and ship. The first 122
+were verified in October 2026 (309 candidates, two passes); the other 63 came
+from a December 2026 extension that screened 124 new candidates in one pass
+against the same two halves. The 248 rejects are recorded by name, with the
+reason for each, in `tools/verification_report.txt`: 225 answered "found" or
+nothing at all to an improbable probe (wildcards, soft 404s, login walls and
+bot filters), and 23 answered nothing useful for any known-good username, so
+their positive path is unproven. A shorter, proven list beats a long list of
+guesses — the count above is what survived, not what was hoped for.
+
+The positive half needs a known-good username that actually exists on the
+platform, and niche sites rarely host a GitHub-famous account, so the pool of
+known usernames was widened for the extension (from the original six to
+thirty-four, in `tools/verify_platforms.py`). The bar did not move: both halves
+still have to pass, and the positive half still needs a real, live profile to
+come back `found`.
 
 Familiar names were dropped on that same evidence, because a famous site is not
 a working check. **PyPI** returned `200` for both improbable probe usernames, so
@@ -234,7 +242,7 @@ instead of the internet. CI runs the same suite on Python 3.9 and 3.12 (see
 - **Not a scraper of private data.** It reads public profile pages and reports
   existence. It does not collect profile contents, followers, email addresses,
   phone numbers or anything behind a login.
-- **Not exhaustive, and it does not pretend to be.** 122 platforms, verified. The
+- **Not exhaustive, and it does not pretend to be.** 185 platforms, verified. The
   number in this README is the number in `platforms.py`; a test fails if they
   disagree.
 - **Not stealthy.** Requests carry an honest User-Agent naming the tool. Do not
