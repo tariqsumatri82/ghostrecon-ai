@@ -2,16 +2,15 @@ GhostRecon platform verification report
 =======================================
 
 Harness : tools/verify_platforms.py (unchanged bar, two halves)
-Pass 1  : every candidate, both halves
-Pass 2  : candidates that failed pass 1, retried once (transient network
-          failures are the difference between the two passes; a candidate
-          counts as verified if it passed both halves in either pass)
+Run     : 2026-12-29, one pass over every candidate, both halves
+          (the October 2026 list was a two-pass run; this extension was
+          screened once, with the same bar and the same probes)
 
-Candidates tested      : 309
-Verified (shipped)     : 122
-Rejected               : 187
-  - probe not discriminating : 157
-  - no real profile found    : 30
+Candidates tested      : 433
+Verified (shipped)     : 185
+Rejected               : 248
+  - probe not discriminating : 225
+  - no real profile found    : 23
 
 How a candidate is rejected:
   * probe not discriminating - at least one improbable probe username did not
@@ -20,44 +19,56 @@ How a candidate is rejected:
   * no real profile found    - the check answers 'not found' for every known
     username tried, so the positive path is unproven.
 
-VERIFIED - 122 platforms ship in ghostrecon/platforms.py
+VERIFIED - 185 platforms ship in ghostrecon/platforms.py
   Big Cartel             commerce   https://{username}.bigcartel.com
-  Buy Me a Coffee        commerce   https://buymeacoffee.com/{username}
-  Cash App               commerce   https://cash.app/${username}
+  Contra                 commerce   https://contra.com/{username}
   Freelancer             commerce   https://www.freelancer.com/u/{username}
   Grailed                commerce   https://www.grailed.com/{username}
   Gumroad                commerce   https://gumroad.com/{username}
+  Ko-fi                  commerce   https://ko-fi.com/{username}
   OpenSea                commerce   https://opensea.io/{username}
   Patreon                commerce   https://www.patreon.com/{username}
   Poshmark               commerce   https://poshmark.com/closet/{username}
+  Society6               commerce   https://society6.com/{username}
   Spreadshirt            commerce   https://www.spreadshirt.com/shop/{username}/
   StockTwits             commerce   https://stocktwits.com/{username}
+  SubscribeStar          commerce   https://www.subscribestar.com/{username}
+  SuperRare              commerce   https://superrare.com/{username}
   Threadless             commerce   https://www.threadless.com/@{username}
   TradingView            commerce   https://www.tradingview.com/u/{username}/
   Venmo                  commerce   https://venmo.com/u/{username}
   Wellfound              commerce   https://wellfound.com/u/{username}
   Whatnot                commerce   https://www.whatnot.com/user/{username}
   Zora                   commerce   https://zora.co/{username}
-  Behance                design     https://www.behance.net/{username}
+  Blender Artists        design     https://blenderartists.org/u/{username}
   Cara                   design     https://cara.app/{username}
   DeviantArt             design     https://www.deviantart.com/{username}
   Dribbble               design     https://dribbble.com/{username}
+  Krita Artists          design     https://krita-artists.org/u/{username}
   Sketchfab              design     https://sketchfab.com/{username}
+  Tilda                  design     https://{username}.tilda.ws
+  Arduino Forum          developer  https://forum.arduino.cc/u/{username}
   AtCoder                developer  https://atcoder.jp/users/{username}
   Bitbucket              developer  https://bitbucket.org/{username}/
+  CheckiO                developer  https://py.checkio.org/user/{username}/
   Codeberg               developer  https://codeberg.org/{username}
   Codementor             developer  https://www.codementor.io/@{username}
   Coderwall              developer  https://coderwall.com/{username}
   Codewars               developer  https://www.codewars.com/users/{username}
-  DZone                  developer  https://dzone.com/users/{username}
+  Daily.dev              developer  https://app.daily.dev/{username}
   Dev.to                 developer  https://dev.to/{username}
   Devfolio               developer  https://devfolio.co/@{username}
   DigitalOcean           developer  https://www.digitalocean.com/community/users/{username}
   Docker Hub             developer  https://hub.docker.com/u/{username}
   Drupal.org             developer  https://www.drupal.org/u/{username}
-  GitHub                 developer  https://github.com/{username}
+  DZone                  developer  https://dzone.com/users/{username}
+  Elixir Forum           developer  https://elixirforum.com/u/{username}
+  Exercism               developer  https://exercism.org/profiles/{username}
+  Gist                   developer  https://gist.github.com/{username}
   Gitea.com              developer  https://gitea.com/{username}
   Gitee                  developer  https://gitee.com/{username}
+  GitHub                 developer  https://github.com/{username}
+  Habr                   developer  https://habr.com/en/users/{username}/
   Hackaday               developer  https://hackaday.io/{username}
   Hacker News            developer  https://news.ycombinator.com/user?id={username}
   Hacker Noon            developer  https://hackernoon.com/u/{username}
@@ -65,193 +76,301 @@ VERIFIED - 122 platforms ship in ghostrecon/platforms.py
   Hackster               developer  https://www.hackster.io/{username}
   Hugging Face           developer  https://huggingface.co/{username}
   Instructables          developer  https://www.instructables.com/member/{username}/
+  Julia Discourse        developer  https://discourse.julialang.org/u/{username}
   Kaggle                 developer  https://www.kaggle.com/{username}
+  Kattis                 developer  https://open.kattis.com/users/{username}
   Launchpad              developer  https://launchpad.net/~{username}
   Liberapay              developer  https://liberapay.com/{username}/
   Lobsters               developer  https://lobste.rs/~{username}
+  MediaWiki              developer  https://www.mediawiki.org/wiki/User:{username}
   Netlify                developer  https://{username}.netlify.app
+  NuGet                  developer  https://www.nuget.org/profiles/{username}
   OpenCollective         developer  https://opencollective.com/{username}
+  Packagist              developer  https://packagist.org/users/{username}/
+  Peerlist               developer  https://peerlist.io/{username}
+  Python Discourse       developer  https://discuss.python.org/u/{username}
   Qiita                  developer  https://qiita.com/{username}
   Replit                 developer  https://replit.com/@{username}
+  RStudio Community      developer  https://forum.posit.co/u/{username}
   RubyGems               developer  https://rubygems.org/profiles/{username}
+  Rust Forum             developer  https://users.rust-lang.org/u/{username}
+  Savannah               developer  https://savannah.gnu.org/users/{username}
+  Scratch                developer  https://scratch.mit.edu/users/{username}/
   SourceForge            developer  https://sourceforge.net/u/{username}/profile
+  SourceHut              developer  https://sr.ht/~{username}/
   StackBlitz             developer  https://stackblitz.com/@{username}
   WordPress.org          developer  https://profiles.wordpress.org/{username}/
   Zenn                   developer  https://zenn.dev/{username}
   Chess.com              gaming     https://www.chess.com/member/{username}
   GOG                    gaming     https://www.gog.com/u/{username}
-  MyAnimeList            gaming     https://myanimelist.net/profile/{username}
-  Steam                  gaming     https://steamcommunity.com/id/{username}
-  Wise Old Man           gaming     https://wiseoldman.net/players/{username}
+  HowLongToBeat          gaming     https://howlongtobeat.com/user/{username}
   itch.io                gaming     https://{username}.itch.io
   osu!                   gaming     https://osu.ppy.sh/users/{username}
+  Steam                  gaming     https://steamcommunity.com/id/{username}
+  Wise Old Man           gaming     https://wiseoldman.net/players/{username}
+  AniList                media      https://anilist.co/user/{username}
   Bandcamp               media      https://bandcamp.com/{username}
+  Deezer                 media      https://www.deezer.com/en/profile/{username}
   Flickr                 media      https://www.flickr.com/people/{username}
+  Flipboard              media      https://flipboard.com/@{username}
+  Kick                   media      https://kick.com/{username}
   Mixcloud               media      https://www.mixcloud.com/{username}/
+  ReverbNation           media      https://www.reverbnation.com/{username}
   SmugMug                media      https://{username}.smugmug.com
   SoundCloud             media      https://soundcloud.com/{username}
   Spotify                media      https://open.spotify.com/user/{username}
-  TMDB                   media      https://www.themoviedb.org/u/{username}
+  Suno                   media      https://suno.com/@{username}
   Tapas                  media      https://tapas.io/{username}
+  TMDB                   media      https://www.themoviedb.org/u/{username}
   Vimeo                  media      https://vimeo.com/{username}
+  Webtoon                media      https://www.webtoons.com/en/creator/{username}
+  YouPic                 media      https://youpic.com/photographer/{username}/
   YouTube                media      https://www.youtube.com/@{username}
   AllMyLinks             misc       https://allmylinks.com/{username}
   Are.na                 misc       https://www.are.na/{username}
   Cal.com                misc       https://cal.com/{username}
   Calendly               misc       https://calendly.com/{username}
+  Campsite.bio           misc       https://campsite.bio/{username}
   Carrd                  misc       https://{username}.carrd.co
+  Flowpage               misc       https://www.flowpage.com/{username}
+  Foursquare             misc       https://foursquare.com/{username}
+  Geocaching             misc       https://www.geocaching.com/p/default.aspx?u={username}
+  GeoGebra               misc       https://www.geogebra.org/u/{username}
   Indie Hackers          misc       https://www.indiehackers.com/{username}
   Komoot                 misc       https://www.komoot.com/user/{username}
-  Memrise                misc       https://www.memrise.com/user/{username}/
+  Luma                   misc       https://lu.ma/{username}
+  Milkshake              misc       https://msha.ke/{username}
+  Miraheze               misc       https://meta.miraheze.org/wiki/User:{username}
+  Mix                    misc       https://mix.com/{username}
+  Open Library           misc       https://openlibrary.org/people/{username}
   OpenStreetMap          misc       https://www.openstreetmap.org/user/{username}
   Slashdot               misc       https://slashdot.org/~{username}
+  Snipfeed               misc       https://snipfeed.co/{username}
+  solo.to                misc       https://solo.to/{username}
+  start.gg               misc       https://start.gg/user/{username}
   Untappd                misc       https://untappd.com/user/{username}
+  Warmshowers            misc       https://www.warmshowers.org/users/{username}
   Wikidata               misc       https://www.wikidata.org/wiki/User:{username}
   Wikimedia Commons      misc       https://commons.wikimedia.org/wiki/User:{username}
   Wikipedia              misc       https://en.wikipedia.org/wiki/User:{username}
   Zotero                 misc       https://www.zotero.org/{username}
-  solo.to                misc       https://solo.to/{username}
   Bugcrowd               security   https://bugcrowd.com/{username}
+  Crackmes.one           security   https://crackmes.one/user/{username}
+  Credly                 security   https://www.credly.com/users/{username}
+  CTFlearn               security   https://ctflearn.com/user/{username}
   HackerOne              security   https://hackerone.com/{username}
   Keybase                security   https://keybase.io/{username}
+  PentesterLab           security   https://pentesterlab.com/profile/{username}
+  YesWeHack              security   https://yeswehack.com/hunters/{username}
   9GAG                   social     https://9gag.com/u/{username}
+  About.me               social     https://about.me/{username}
   Bluesky                social     https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={username}.bsky.social
+  Blurt                  social     https://blurt.blog/@{username}
   Disqus                 social     https://disqus.com/by/{username}/
   Douban                 social     https://www.douban.com/people/{username}/
+  Ecency                 social     https://ecency.com/@{username}
+  Fosstodon              social     https://fosstodon.org/@{username}
   Gab                    social     https://gab.com/{username}
   Gravatar               social     https://gravatar.com/{username}
+  Hachyderm              social     https://hachyderm.io/@{username}
   Infosec Exchange       social     https://infosec.exchange/@{username}
+  Interpals              social     https://www.interpals.net/{username}
   Linktree               social     https://linktr.ee/{username}
+  mas.to                 social     https://mas.to/@{username}
   Mastodon.online        social     https://mastodon.online/@{username}
   Mastodon.social        social     https://mastodon.social/@{username}
-  Minds                  social     https://www.minds.com/{username}
+  mastodon.world         social     https://mastodon.world/@{username}
+  mstdn.social           social     https://mstdn.social/@{username}
   Naver Blog             social     https://blog.naver.com/{username}
+  Odnoklassniki          social     https://ok.ru/{username}
   Pixelfed.social        social     https://pixelfed.social/{username}
   Snapchat               social     https://www.snapchat.com/add/{username}
-  VK                     social     https://vk.com/{username}
-  X                      social     https://x.com/{username}
-  mas.to                 social     https://mas.to/@{username}
-  mstdn.social           social     https://mstdn.social/@{username}
   techhub.social         social     https://techhub.social/@{username}
+  Tumblr                 social     https://{username}.tumblr.com
+  Vero                   social     https://vero.co/{username}
+  VK                     social     https://vk.com/{username}
   Bear Blog              writing    https://{username}.bearblog.dev
+  Buttondown             writing    https://buttondown.email/{username}
   Goodreads              writing    https://www.goodreads.com/{username}
+  Hatena                 writing    https://profile.hatena.ne.jp/{username}/
+  Inkitt                 writing    https://www.inkitt.com/{username}
   Issuu                  writing    https://issuu.com/{username}
-  LiveJournal            writing    https://{username}.livejournal.com
   Neocities              writing    https://{username}.neocities.org
+  Note                   writing    https://note.com/{username}
+  Paragraph              writing    https://paragraph.xyz/@{username}
   Speaker Deck           writing    https://speakerdeck.com/{username}
   Steemit                writing    https://steemit.com/@{username}
   Substack               writing    https://{username}.substack.com
+  Vocal                  writing    https://vocal.media/authors/{username}
   Wattpad                writing    https://www.wattpad.com/user/{username}
+  WordPress.com          writing    https://{username}.wordpress.com
   Write.as               writing    https://write.as/{username}
 
-REJECTED - probe did not discriminate (157)
+REJECTED - probe did not discriminate (225)
+  0x00sec                zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   500px                  zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Academia.edu           zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  AllPoetry              zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   AllTrails              zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   AniDB                  zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
-  AniList                zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
-  Anime-Planet           zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
-  Archive of Our Own     zzq7x9v2klm4p8t=unknown/525 ghostreconprobe9917xq=unknown/525
+  Anime-Planet           zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Archive of Our Own     zzq7x9v2klm4p8t=unknown/None ghostreconprobe9917xq=unknown/429
   ArtStation             zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Audiomack              zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Audius                 zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  AUR                    zzq7x9v2klm4p8t=unknown/401 ghostreconprobe9917xq=unknown/401
   Backloggd              zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Beacons                zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Beatport               zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Behance                zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Bento                  zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  BeWelcome              zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Bio.link               zzq7x9v2klm4p8t=unknown/502 ghostreconprobe9917xq=unknown/502
   BitChute               zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
-  Blogger                zzq7x9v2klm4p8t=unknown/429 ghostreconprobe9917xq=unknown/429
+  Bitly                  zzq7x9v2klm4p8t=unknown/410 ghostreconprobe9917xq=unknown/410
+  Blogger                zzq7x9v2klm4p8t=not_found/404 ghostreconprobe9917xq=unknown/429
   BoardGameGeek          zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Buy Me a Coffee        zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Calaméo                zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Canva                  zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Cash App               zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Chessable              zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   CircleCI               zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Clapper                zzq7x9v2klm4p8t=unknown/None ghostreconprobe9917xq=unknown/None
+  Codeberg Pages         zzq7x9v2klm4p8t=unknown/502 ghostreconprobe9917xq=unknown/502
+  Codecademy             zzq7x9v2klm4p8t=unknown/503 ghostreconprobe9917xq=unknown/503
   CodeChef               zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Codeforces             zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   CodePen                zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Coderbyte              zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   CodeSandbox            zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
-  Codeforces             zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  CodeSignal             zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   CoinMarketCap          zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Comic Vine             zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Couchsurfing           zzq7x9v2klm4p8t=unknown/410 ghostreconprobe9917xq=unknown/410
   Crates.io              zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Crunchyroll            zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Cults3D                zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   CurseForge             zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   CyberTalents           zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
-  DLive                  zzq7x9v2klm4p8t=unknown/503 ghostreconprobe9917xq=unknown/503
+  Cybrary                zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Dailymotion            zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Debian People          zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Depop                  zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Devpost                zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Diigo                  zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Discogs                zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
-  Dreamwidth             zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  DLive                  zzq7x9v2klm4p8t=unknown/503 ghostreconprobe9917xq=unknown/503
+  Dreamwidth             zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Duolingo               zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Dzen                   zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  eBay                   zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  eBird                  zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  edX                    zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Etsy                   zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
-  FACEIT                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  F6S                    zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Facebook               zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
-  FanFiction.net         zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  FACEIT                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Fandom                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  FanFiction.net         zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Figma                  zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Fiverr                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Framagit               zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   FurAffinity            zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Game Jolt              zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  GameBanana             zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Garmin Connect         zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  GeeksforGeeks          zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Genius                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Gettr                  zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Giphy                  zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
-  GitGud                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  GitBook                zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  GitGud                 zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   GitLab                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Glitch                 zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  GNOME GitLab           zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Grouvee                zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Hack The Box           zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
-  HackThisSite           zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   HackenProof            zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   HackerRank             zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  HackThisSite           zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Hashnode               zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Hive                   zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Huntr                  zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  iFunny                 zzq7x9v2klm4p8t=unknown/401 ghostreconprobe9917xq=unknown/401
   Imgur                  zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Immunefi               zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  iNaturalist            zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Indiegogo              zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Instagram              zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Internet Archive       zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Intigriti              zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  KDE Invent             zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Khan Academy           zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
-  Kick                   zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Kickstarter            zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Kitsu                  zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
-  Ko-fi                  zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Last.fm                zzq7x9v2klm4p8t=unknown/406 ghostreconprobe9917xq=unknown/406
   LeetCode               zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Leetcode CN            zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Lemmy.world            zzq7x9v2klm4p8t=unknown/500 ghostreconprobe9917xq=unknown/500
+  LetsDefend             zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Letterboxd             zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   LibraryThing           zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   LinkedIn               zzq7x9v2klm4p8t=unknown/999 ghostreconprobe9917xq=unknown/999
+  LiveJournal            zzq7x9v2klm4p8t=unknown/None ghostreconprobe9917xq=unknown/None
+  Lnk.bio                zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  LooksRare              zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Magic Eden             zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Medium                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Meetup                 zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Memrise                zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Mercari                zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   MetaFilter             zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  MeWe                   zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Minds                  zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Mirror                 zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Misskey.io             zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   MobyGames              zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   ModDB                  zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Mozilla Add-ons        zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Musixmatch             zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  MyAnimeList            zzq7x9v2klm4p8t=unknown/202 ghostreconprobe9917xq=unknown/202
+  MyDramaList            zzq7x9v2klm4p8t=unknown/500 ghostreconprobe9917xq=unknown/500
   MyFitnessPal           zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   NameMC                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Newgrounds             zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Nexus Mods             zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Nostr                  zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Notion                 zzq7x9v2klm4p8t=unknown/401 ghostreconprobe9917xq=unknown/401
+  npm                    zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Observable             zzq7x9v2klm4p8t=unknown/429 ghostreconprobe9917xq=unknown/429
   Odysee                 zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Open Bug Bounty        zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
-  PSNProfiles            zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
-  PayPal.me              zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=not_found/404
+  OpenAI Community       zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Payhip                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  PayPal.me              zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=not_found/404
   PeakD                  zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  PerlMonks              zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Pexels                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  PicoCTF                zzq7x9v2klm4p8t=unknown/None ghostreconprobe9917xq=unknown/None
+  Pikabu                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Pinboard               zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Pinterest              zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Pixabay                zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Planet Minecraft       zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Pocket                 zzq7x9v2klm4p8t=unknown/503 ghostreconprobe9917xq=unknown/503
   Podbean                zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
-  Polywork               zzq7x9v2klm4p8t=unknown/no-response ghostreconprobe9917xq=unknown/no-response
+  Polywork               zzq7x9v2klm4p8t=unknown/None ghostreconprobe9917xq=unknown/None
   Postcrossing           zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=not_found/404
+  Postman                zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Printables             zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Product Hunt           zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  PSNProfiles            zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   PyPI                   zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Quay                   zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Quizlet                zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Quora                  zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Quotev                 zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Rarible                zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Rate Your Music        zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Ravelry                zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
@@ -263,16 +382,23 @@ REJECTED - probe did not discriminate (157)
   Revolut                zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Roblox                 zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Root-Me                zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Royal Road             zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Rumble                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
-  SPOJ                   zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Scribd                 zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Seeking Alpha          zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Setlist.fm             zzq7x9v2klm4p8t=unknown/202 ghostreconprobe9917xq=unknown/202
   Shapeways              zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Skillshare             zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   SlideShare             zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Something Awful        zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Sourcegraph            zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Speedrun.com           zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  SPOJ                   zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Spoutible              zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   StackShare             zzq7x9v2klm4p8t=unknown/429 ghostreconprobe9917xq=unknown/429
+  StockX                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Taplink                zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Taringa                zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   TeePublic              zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Telegram               zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   The StoryGraph         zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
@@ -281,56 +407,53 @@ REJECTED - probe did not discriminate (157)
   TikTok                 zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Tildes                 zzq7x9v2klm4p8t=not_found/404 ghostreconprobe9917xq=unknown/422
   Topcoder               zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
-  Trakt                  zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Tracker.gg             zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Trakt                  zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Trello                 zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   TripAdvisor            zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
-  Trovo                  zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Trovo                  zzq7x9v2klm4p8t=unknown/None ghostreconprobe9917xq=unknown/None
   TrueAchievements       zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Trustroots             zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Truth Social           zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   TryHackMe              zzq7x9v2klm4p8t=unknown/429 ghostreconprobe9917xq=unknown/429
-  Tumblr                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  TV Tropes              zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Twitch                 zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Udemy                  zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Unity Discussions      zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Unsplash               zzq7x9v2klm4p8t=unknown/401 ghostreconprobe9917xq=unknown/401
-  VSCO                   zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Vercel                 zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  ViewBug                zzq7x9v2klm4p8t=unknown/202 ghostreconprobe9917xq=unknown/202
+  VirusTotal             zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Vivino                 zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  VSCO                   zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
   Weibo                  zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
-  WordPress.com          zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  Wikidot                zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
+  X                      zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Zazzle                 zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
   Zhihu                  zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
-  eBay                   zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
-  edX                    zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
-  iFunny                 zzq7x9v2klm4p8t=unknown/401 ghostreconprobe9917xq=unknown/401
-  npm                    zzq7x9v2klm4p8t=unknown/403 ghostreconprobe9917xq=unknown/403
+  Zooniverse             zzq7x9v2klm4p8t=found/200 ghostreconprobe9917xq=found/200
 
-REJECTED - no real profile found (30)
-  About.me               not_found
-  Beatport               not_found
+REJECTED - no real profile found (23)
+  Cobalt                 not_found
   CTFtime                not_found
-  Credly                 not_found
-  Exercism               not_found
-  Fosstodon              not_found
+  Diaspora               not_found
+  Edabit                 not_found
   Foundation             not_found
-  Foursquare             not_found
-  Hachyderm              not_found
-  Kattis                 not_found
-  Lichess                not_found
-  Luma                   not_found
-  NotABug                not_found
-  NuGet                  not_found
-  Odnoklassniki          not_found
-  Packagist              not_found
-  Pagure                 not_found
-  Peerlist               not_found
-  PeoplePerHour          not_found
-  Raindrop               not_found
-  Royal Road             not_found
-  Society6               not_found
-  SourceHut              not_found
-  Telegraph              not_found
-  ViewBug                not_found
-  YesWeHack              not_found
-  YouPic                 not_found
+  Framadate              not_found
   freeCodeCamp           not_found
-  mastodon.world         not_found
-  start.gg               not_found
+  Frontend Mentor        not_found
+  Gitcoin                not_found
+  Hacker101              not_found
+  Hackviser              not_found
+  Lichess                not_found
+  Niconico               not_found
+  NotABug                not_found
+  OverTheWire            not_found
+  Pagure                 not_found
+  PeerTube               not_found
+  PeoplePerHour          not_found
+  Photobucket            not_found
+  Pixiv                  not_found
+  Raindrop               not_found
+  SecurityBlueTeam       not_found
+  Telegraph              not_found

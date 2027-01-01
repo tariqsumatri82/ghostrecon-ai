@@ -36,12 +36,21 @@ from ghostrecon.engine import FOUND, NOT_FOUND, Engine  # noqa: E402
 PROBES = ["zzq7x9v2klm4p8t", "ghostreconprobe9917xq"]
 
 #: Well-known usernames. One "found" is enough to prove the positive path works.
+#: The first ten are the original probes. The rest were added in December 2026
+#: when the candidate list was extended past 150 platforms: niche sites rarely
+#: host a GitHub-famous account, so the pool of known accounts is wider. The bar
+#: is unchanged — both halves still have to pass, and the positive half still
+#: needs a real, live profile to come back "found".
 KNOWN = [
     "torvalds", "sindresorhus", "kevinmitnick", "tariqsumatri",
     "gvanrossum", "nasa", "test", "john", "admin", "hello",
+    "google", "microsoft", "natgeo", "redbull", "nike", "ted",
+    "netflix", "openai", "spacex", "cnn", "bbc", "nytimes", "wired",
+    "mit", "stanford", "unicef", "mrbeast", "veritasium", "therock",
+    "taylorswift", "barackobama", "karpathy", "addyosmani", "gaearon",
 ]
 
-KNOWN_ATTEMPTS = 6
+KNOWN_ATTEMPTS = len(KNOWN)
 
 
 def probe_phase(engine: "Engine", platform: Dict) -> Dict:

@@ -225,5 +225,62 @@ class CliTests(unittest.TestCase):
         self.assertEqual(ctx.exception.code, 2)
 
 
+class ExpandedCoverageTests(unittest.TestCase):
+    """The December 2026 extension: new platforms are proven, named and wired in."""
+
+    NEW_PLATFORMS = {
+        'Gist': ('developer', 'https://gist.github.com/{username}'),
+        'Daily.dev': ('developer', 'https://app.daily.dev/{username}'),
+        'MediaWiki': ('developer', 'https://www.mediawiki.org/wiki/User:{username}'),
+        'Savannah': ('developer', 'https://savannah.gnu.org/users/{username}'),
+        'Scratch': ('developer', 'https://scratch.mit.edu/users/{username}/'),
+        'Habr': ('developer', 'https://habr.com/en/users/{username}/'),
+        'Python Discourse': ('developer', 'https://discuss.python.org/u/{username}'),
+        'Rust Forum': ('developer', 'https://users.rust-lang.org/u/{username}'),
+        'PentesterLab': ('security', 'https://pentesterlab.com/profile/{username}'),
+        'CTFlearn': ('security', 'https://ctflearn.com/user/{username}'),
+        'Crackmes.one': ('security', 'https://crackmes.one/user/{username}'),
+        'Note': ('writing', 'https://note.com/{username}'),
+        'Paragraph': ('writing', 'https://paragraph.xyz/@{username}'),
+        'Buttondown': ('writing', 'https://buttondown.email/{username}'),
+        'Vocal': ('writing', 'https://vocal.media/authors/{username}'),
+        'Webtoon': ('media', 'https://www.webtoons.com/en/creator/{username}'),
+        'Suno': ('media', 'https://suno.com/@{username}'),
+        'Deezer': ('media', 'https://www.deezer.com/en/profile/{username}'),
+        'Flipboard': ('media', 'https://flipboard.com/@{username}'),
+        'Vero': ('social', 'https://vero.co/{username}'),
+        'Blurt': ('social', 'https://blurt.blog/@{username}'),
+        'HowLongToBeat': ('gaming', 'https://howlongtobeat.com/user/{username}'),
+        'Geocaching': ('misc', 'https://www.geocaching.com/p/default.aspx?u={username}'),
+        'Open Library': ('misc', 'https://openlibrary.org/people/{username}'),
+        'Campsite.bio': ('misc', 'https://campsite.bio/{username}'),
+        'Milkshake': ('misc', 'https://msha.ke/{username}'),
+        'GeoGebra': ('misc', 'https://www.geogebra.org/u/{username}'),
+        'SuperRare': ('commerce', 'https://superrare.com/{username}'),
+        'Contra': ('commerce', 'https://contra.com/{username}'),
+    }
+
+    def test_new_platforms_ship_with_their_verified_url(self):
+        by_name = {p["name"]: p for p in PLATFORMS}
+        for name, (category, url) in self.NEW_PLATFORMS.items():
+            self.assertIn(name, by_name)
+            self.assertEqual(by_name[name]["url"], url, name)
+            self.assertEqual(by_name[name]["category"], category, name)
+
+    def test_report_rejections_are_named_and_add_up(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "tools", "verification_report.txt"),
+                  encoding="utf-8") as handle:
+            report = handle.read()
+        tested = int(re.search(r"^Candidates tested\s+: (\d+)$", report, re.M).group(1))
+        verified = int(re.search(r"^Verified \(shipped\)\s+: (\d+)$", report, re.M).group(1))
+        rejected = int(re.search(r"^Rejected\s+: (\d+)$", report, re.M).group(1))
+        self.assertEqual(tested, verified + rejected)
+        self.assertGreaterEqual(verified, 150)
+        for name in ("Postman", "Trello", "Hacker101", "Frontend Mentor", "Lnk.bio"):
+            self.assertIn("  %s" % name, report.split("REJECTED", 1)[1])
+            self.assertNotIn(name, {p["name"] for p in PLATFORMS})
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
