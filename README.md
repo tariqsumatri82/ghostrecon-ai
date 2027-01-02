@@ -1,5 +1,14 @@
 # GhostRecon
 
+[![CI](https://github.com/tariqsumatri82/ghostrecon-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/tariqsumatri82/ghostrecon-ai/actions/workflows/ci.yml)
+[![self-osint](https://github.com/tariqsumatri82/ghostrecon-ai/actions/workflows/self-osint.yml/badge.svg)](https://github.com/tariqsumatri82/ghostrecon-ai/actions/workflows/self-osint.yml)
+[![Release](https://img.shields.io/github/v/release/tariqsumatri82/ghostrecon-ai?style=flat-square&color=0B7285)](https://github.com/tariqsumatri82/ghostrecon-ai/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white)](ghostrecon.py)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-zero%20(stdlib)-3FB950?style=flat-square)](ghostrecon.py)
+
+![GhostRecon animated terminal demo showing verified hits for tariqsumatri82 across 185 platforms](assets/demo.svg)
+
 **A local OSINT username checker.** Give it a username; it tells you which public
 platforms that username exists on. One command, no install step, Python standard
 library only, and no data leaves your machine.
@@ -7,8 +16,7 @@ library only, and no data leaves your machine.
 **185 platforms**, each check verified against the live internet — not copied from
 a list somewhere. See [Verification](#verification-how-the-185-were-chosen).
 
-> **Status:** working, tested and live on GitHub — clone it and run it today, with
-> no install step. A tagged release will follow; nothing here needs one.
+> **Status:** `v1.0.0` — tested, CI green, and verified live every week via `self-osint.yml`. Clone it and run it today with zero install step.
 
 ---
 

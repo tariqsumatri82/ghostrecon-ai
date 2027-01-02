@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="346" viewBox="0 0 860 346" role="img" aria-label="ghostrecon-ai — local OSINT username checker">
+<style>
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 13px; }
+  .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #C9D1D9; }
+  .sub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #8B949E; }
+  .line { opacity: 0; animation: fadeIn 0.25s ease forwards; }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .line { opacity: 1 !important; animation: none !important; } }
+</style>
+<rect width="860" height="346" rx="10" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+<path d="M 10 0 H 850 A 10 10 0 0 1 860 10 V 38 H 0 V 10 A 10 10 0 0 1 10 0 Z" fill="#161B22"/>
+<line x1="0" y1="38" x2="860" y2="38" stroke="#30363D" stroke-width="1"/>
+<circle cx="20" cy="19" r="5.5" fill="#FF5F56"/>
+<circle cx="38" cy="19" r="5.5" fill="#FFBD2E"/>
+<circle cx="56" cy="19" r="5.5" fill="#27C93F"/>
+<text x="430" y="23" text-anchor="middle" class="title">ghostrecon-ai — local OSINT username checker</text>
+<text x="842" y="23" text-anchor="end" class="sub">185 platforms • stdlib only</text>
+<text x="20" y="70" class="mono line" fill="#58A6FF" style="animation-delay: 0.00s;" xml:space="preserve">$ python3 ghostrecon.py -u tariqsumatri82 --only-found</text>
+<text x="20" y="92" class="mono line" fill="#E6EDF3" style="animation-delay: 0.14s;" xml:space="preserve">== tariqsumatri82 ==</text>
+<text x="20" y="114" class="mono line" fill="#8B949E" style="animation-delay: 0.28s;" xml:space="preserve">PLATFORM      STATUS   URL</text>
+<text x="20" y="136" class="mono line" fill="#3FB950" style="animation-delay: 0.42s;" xml:space="preserve">Docker Hub    FOUND    https://hub.docker.com/u/tariqsumatri82</text>
+<text x="20" y="158" class="mono line" fill="#3FB950" style="animation-delay: 0.56s;" xml:space="preserve">Freelancer    FOUND    https://www.freelancer.com/u/tariqsumatri82</text>
+<text x="20" y="180" class="mono line" fill="#3FB950" style="animation-delay: 0.70s;" xml:space="preserve">Gist          FOUND    https://gist.github.com/tariqsumatri82</text>
+<text x="20" y="202" class="mono line" fill="#3FB950" style="animation-delay: 0.84s;" xml:space="preserve">GitHub        FOUND    https://github.com/tariqsumatri82</text>
+<text x="20" y="224" class="mono line" fill="#3FB950" style="animation-delay: 0.98s;" xml:space="preserve">Replit        FOUND    https://replit.com/@tariqsumatri82</text>
+<text x="20" y="246" class="mono line" fill="#3FB950" style="animation-delay: 1.12s;" xml:space="preserve">StackBlitz    FOUND    https://stackblitz.com/@tariqsumatri82</text>
+<text x="20" y="290" class="mono line" fill="#D29922" style="animation-delay: 1.40s;" xml:space="preserve">Summary (self-check 2027-01-02): 185 checked • 6 found • 164 not found • 15 unknown</text>
+<text x="20" y="312" class="mono line" fill="#8B949E" style="animation-delay: 1.54s;" xml:space="preserve">No API keys. No pip install. Honest 'unknown' when a platform is inconclusive.</text>
+</svg>
